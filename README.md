@@ -17,8 +17,16 @@ Backend REST API untuk aplikasi daftar produk, dibangun dengan **NestJS**, **Pri
   - `PATCH /product/:id` : ubah produk
   - `DELETE /product/:id` : hapus produk
 - **Filter query** pada `GET /product`: `search` (nama produk), `minPrice`, dan `maxPrice`. Contoh: `/product?search=tas&minPrice=50000&maxPrice=300000`.
+- **Autentikasi JWT** pada `/auth`:
+  - `POST /auth/login` : login untuk mendapatkan `accessToken` (Bearer JWT)
+  - `GET /auth/me` : cek profil token aktif (diproteksi `JwtAuthGuard`)
+- **AI Parse Produk (Human-in-the-Loop)** pada `/ai`:
+  - `POST /ai/parse-product` : mengubah teks bebas menjadi draf JSON terstruktur (`productName`, `productDescription`, `productPrice`, `category`) menggunakan API OpenAI-compatible (9router/OpenRouter/Groq).
+  - Diproteksi `JwtAuthGuard`, input divalidasi lewat `ParseProductDto`, dan output dinormalisasi ulang melalui `normalize()` dengan fallback aman (tidak langsung menyimpan ke database).
 
 ## Menjalankan Proyek
+
+Salin `.env.example` ke `.env` lalu isi `DATABASE_URL`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, serta konfigurasi AI (`AI_API_BASE_URL`, `AI_API_KEY`, `AI_MODEL`).
 
 ```bash
 pnpm install
