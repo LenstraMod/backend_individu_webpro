@@ -9,7 +9,7 @@ Backend REST API untuk aplikasi daftar produk, dibangun dengan **NestJS**, **Pri
 
 ## Fitur yang Diimplementasikan
 
-- **CORS**: mengizinkan frontend di `http://localhost:5173` mengakses API.
+- **CORS**: mengizinkan origin pada env `CORS_ORIGIN` (default `http://localhost:5173`) mengakses API.
 - **CRUD Produk** pada endpoint `/product`:
   - `POST /product` : tambah produk
   - `GET /product` : ambil semua produk
